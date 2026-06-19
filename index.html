@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+    <title>WS BATTLE | Esports Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap');
+        
+        body {
+            background: #050505;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            background-image: radial-gradient(circle at 50% 0%, #2a000a 0%, #050505 80%);
+            min-height: 100vh;
+        }
+        .font-special { font-family: 'Orbitron', sans-serif; }
+
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 0, 60, 0.2);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        }
+
+        .input-elite {
+            background: rgba(0, 0, 0, 0.5) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            transition: 0.3s;
+        }
+        .input-elite:focus {
+            border-color: #ff003c !important;
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.4);
+            outline: none;
+        }
+
+        .btn-submit {
+            background: linear-gradient(45deg, #ff003c, #cc0030);
+            box-shadow: 0 5px 20px rgba(255, 0, 60, 0.4);
+            transition: all 0.3s;
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(255, 0, 60, 0.6); }
+
+        .tab-btn { transition: 0.3s; border-bottom: 2px solid transparent; }
+        .tab-btn.active { color: #ff003c; border-bottom-color: #ff003c; text-shadow: 0 0 10px rgba(255,0,60,0.5); }
+        
+        .view-section { display: none; animation: fadeIn 0.5s ease; }
+        .active-view { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="p-4 flex flex-col items-center pb-20">
+
+    <!-- Advertisement -->
+    <div class="mt-2 mb-6 flex justify-center w-full">
+        <script>
+            atOptions = { 'key' : 'a82f7c2275c886efd2489abeb66a5797', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+        </script>
+        <script src="https://www.highperformanceformat.com/a82f7c2275c886efd2489abeb66a5797/invoke.js"></script>
+    </div>
+
+    <!-- Header -->
+    <div class="text-center mb-6">
+        <img src="https://i.ibb.co/tpSmVB1g/Gemini-Generated-Image-nv7q5mnv7q5mnv7q.png" class="w-20 h-20 mx-auto rounded-2xl border-2 border-red-600 shadow-[0_0_20px_rgba(255,0,60,0.5)] mb-3">
+        <h1 class="text-3xl md:text-4xl font-special font-black italic tracking-tighter uppercase">WS <span class="text-red-600">BATTLE</span></h1>
+    </div>
+
+    <div class="w-full max-w-2xl glass-panel rounded-[2rem] overflow-hidden">
+        <!-- Tabs -->
+        <div class="flex bg-black/40 border-b border-red-900/30">
+            <button onclick="switchTab('register')" id="tab-register" class="tab-btn active flex-1 py-4 font-bold uppercase tracking-widest text-sm">Register Team</button>
+            <button onclick="switchTab('status')" id="tab-status" class="tab-btn flex-1 py-4 font-bold uppercase tracking-widest text-sm text-gray-500">Check Status</button>
+        </div>
+
+        <div class="p-6 md:p-8">
+            <!-- REGISTER VIEW -->
+            <form id="register-view" class="view-section active-view space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-[10px] font-black text-red-500 uppercase ml-1">Team Name</label>
+                        <input type="text" id="tName" class="input-elite w-full p-3 rounded-xl font-bold uppercase" placeholder="e.g. WS ARMY" required>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black text-red-500 uppercase ml-1">Leader WhatsApp</label>
+                        <input type="tel" id="lWA" class="input-elite w-full p-3 rounded-xl font-bold" placeholder="03XXXXXXXXX" required>
+                    </div>
+                </div>
+
+                <div class="space-y-3 bg-black/20 p-4 rounded-xl border border-white/5">
+                    <label class="text-xs font-black text-gray-400 uppercase tracking-widest block mb-2">Squad Roster</label>
+                    <div class="grid grid-cols-2 gap-2"><input type="text" id="p1uid" class="input-elite p-3 rounded-lg text-sm border-l-2 border-l-red-500" placeholder="P1 UID (Leader)" required><input type="text" id="p1name" class="input-elite p-3 rounded-lg text-sm" placeholder="P1 Name" required></div>
+                    <div class="grid grid-cols-2 gap-2"><input type="text" id="p2uid" class="input-elite p-3 rounded-lg text-sm" placeholder="P2 UID" required><input type="text" id="p2name" class="input-elite p-3 rounded-lg text-sm" placeholder="P2 Name" required></div>
+                    <div class="grid grid-cols-2 gap-2"><input type="text" id="p3uid" class="input-elite p-3 rounded-lg text-sm" placeholder="P3 UID" required><input type="text" id="p3name" class="input-elite p-3 rounded-lg text-sm" placeholder="P3 Name" required></div>
+                    <div class="grid grid-cols-2 gap-2"><input type="text" id="p4uid" class="input-elite p-3 rounded-lg text-sm" placeholder="P4 UID" required><input type="text" id="p4name" class="input-elite p-3 rounded-lg text-sm" placeholder="P4 Name" required></div>
+                </div>
+
+                <div>
+                    <label class="text-[10px] font-black text-red-500 uppercase ml-1">Payment Sent From</label>
+                    <input type="text" id="uAcc" class="input-elite w-full p-3 rounded-xl font-bold" placeholder="Account Name / Method" required>
+                </div>
+
+                <button type="submit" class="btn-submit w-full py-4 rounded-xl font-special font-black text-xl text-white italic uppercase tracking-widest">
+                    Submit Registration
+                </button>
+            </form>
+
+            <!-- STATUS VIEW -->
+            <div id="status-view" class="view-section space-y-6">
+                <div class="text-center mb-4">
+                    <p class="text-sm text-gray-400">Enter your Leader WhatsApp number to check ID/Password.</p>
+                </div>
+                <div class="flex gap-2">
+                    <input type="tel" id="searchWA" class="input-elite flex-1 p-3 rounded-xl font-bold" placeholder="Enter Leader WhatsApp">
+                    <button onclick="checkStatus()" class="btn-submit px-6 rounded-xl font-bold"><i class="fas fa-search"></i></button>
+                </div>
+
+                <div id="statusResult" class="hidden mt-6 p-5 rounded-2xl bg-black/40 border border-white/10">
+                    <!-- Status Content Injected Here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active-view'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active', 'text-[#ff003c]'));
+            
+            document.getElementById(`${tab}-view`).classList.add('active-view');
+            document.getElementById(`tab-${tab}`).classList.add('active', 'text-[#ff003c]');
+            document.getElementById(`tab-${tab}`).classList.remove('text-gray-500');
+        }
+
+        // Handle Registration Submit
+        document.getElementById('register-view').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const teamData = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString(),
+                team: document.getElementById('tName').value.toUpperCase(),
+                wa: document.getElementById('lWA').value,
+                acc: document.getElementById('uAcc').value,
+                status: 'Pending',
+                roomId: '',
+                roomPass: '',
+                p1: document.getElementById('p1name').value,
+                p2: document.getElementById('p2name').value,
+                p3: document.getElementById('p3name').value,
+                p4: document.getElementById('p4name').value
+            };
+
+            let registrations = JSON.parse(localStorage.getItem('ws_teams')) || [];
+            registrations.push(teamData);
+            localStorage.setItem('ws_teams', JSON.stringify(registrations));
+
+            this.reset();
+            alert("Registration Successful! Room ID and Password will show on time. Please check your status later.");
+            
+            document.getElementById('searchWA').value = teamData.wa;
+            switchTab('status');
+            checkStatus();
+        });
+
+        // Handle Status Check
+        function checkStatus() {
+            const wa = document.getElementById('searchWA').value.trim();
+            const resDiv = document.getElementById('statusResult');
+            let registrations = JSON.parse(localStorage.getItem('ws_teams')) || [];
+            
+            const team = registrations.find(t => t.wa === wa);
+
+            if(team) {
+                let statusHtml = '';
+                if(team.status === 'Pending') {
+                    statusHtml = `
+                        <div class="text-center">
+                            <i class="fas fa-clock text-4xl text-yellow-500 mb-3 animate-pulse"></i>
+                            <h3 class="text-2xl font-black font-special text-yellow-500 uppercase">PENDING</h3>
+                            <p class="text-sm text-gray-300 mt-2 font-bold bg-yellow-500/20 p-3 rounded-lg border border-yellow-500/30">
+                                Room ID and Password will be shown on time.
+                            </p>
+                        </div>
+                    `;
+                } else if(team.status === 'Approved') {
+                    statusHtml = `
+                        <div class="text-center">
+                            <i class="fas fa-check-circle text-4xl text-green-500 mb-3"></i>
+                            <h3 class="text-2xl font-black font-special text-green-500 uppercase mb-4">MATCH READY</h3>
+                            
+                            <div class="bg-red-900/20 border border-red-500/50 p-4 rounded-xl inline-block text-left w-full">
+                                <p class="text-[10px] text-red-400 uppercase font-black tracking-widest mb-1">Your Match Details</p>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-gray-300 font-bold">Room ID:</span>
+                                    <span class="font-special text-xl text-white tracking-widest">${team.roomId}</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-300 font-bold">Password:</span>
+                                    <span class="font-special text-xl text-white tracking-widest">${team.roomPass}</span>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-4 uppercase">Do not share ID/Pass with anyone.</p>
+                        </div>
+                    `;
+                }
+
+                resDiv.innerHTML = `
+                    <h4 class="text-center font-bold text-lg mb-4 border-b border-white/10 pb-2">TEAM: <span class="text-red-500">${team.team}</span></h4>
+                    ${statusHtml}
+                `;
+                resDiv.classList.remove('hidden');
+            } else {
+                resDiv.innerHTML = `<p class="text-center text-red-400 font-bold"><i class="fas fa-exclamation-triangle"></i> No registration found with this number.</p>`;
+                resDiv.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
